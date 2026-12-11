@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:modernecotech:execution-receipt:v1",
+  "title": "Public execution receipt v1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/replay"
+    },
+    {
+      "$ref": "#/$defs/recovery"
+    }
+  ],
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "replay": {
+      "type": "object",
+      "required": [
+        "schema",
+        "scope",
+        "ecocollect_revision",
+        "ecocollect_worktree_clean",
+        "companion_revisions",
+        "geography_source_revision",
+        "accepted_reference_sha256",
+        "accepted_bundle_sha256",
+        "inputs",
+        "outputs",
+        "toolchain",
+        "checks"
+      ],
+      "properties": {
+        "schema": {
+          "const": "ecocollect.execution-receipt.v1"
+        },
+        "scope": {
+          "const": "public_evidence_bundle"
+        },
+        "ecocollect_revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "ecocollect_worktree_clean": {
+          "type": "boolean"
+        },
+        "companion_revisions": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/revision"
+          }
+        },
+        "geography_source_revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "accepted_reference_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "accepted_bundle_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "inputs": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "toolchain": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/version"
+          }
+        },
+        "checks": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "enum": [
+              "passed",
+              "failed",
+              "not_assessed"
+            ]
+          }
+        }
+      }
+    },
+    "recovery": {
+      "type": "object",
+      "required": [
+        "schema",
+        "scope",
+        "status",
+        "osdc_revision",
+        "osdc_worktree_clean",
+        "ecocollect_revision",
+        "ecocollect_image_id",
+        "docker_engine_version",
+        "docker_compose_version",
+        "postgres_version",
+        "bundle_sha256",
+        "compose_profile_sha256",
+        "api_response_sha256",
+        "backup_sha256",
+        "checks"
+      ],
+      "properties": {
+        "schema": {
+          "const": "osdc.ecocollect-service-recovery.v1"
+        },
+        "scope": {
+          "const": "baghdad_public_evidence_api"
+        },
+        "status": {
+          "const": "restore_verified"
+        },
+        "osdc_revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "osdc_worktree_clean": {
+          "type": "boolean"
+        },
+        "ecocollect_revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "ecocollect_image_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "docker_engine_version": {
+          "$ref": "#/$defs/version"
+        },
+        "docker_compose_version": {
+          "$ref": "#/$defs/version"
+        },
+        "postgres_version": {
+          "$ref": "#/$defs/version"
+        },
+        "bundle_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "compose_profile_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "api_response_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "backup_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/version"
+          }
+        },
+        "case_page_sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    }
+  }
+}

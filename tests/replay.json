@@ -1,0 +1,38 @@
+{
+  "schema": "ecocollect.execution-receipt.v1",
+  "scope": "public_evidence_bundle",
+  "ecocollect_revision": "7019a05702f104fb3b925d1ead013237ba733868",
+  "ecocollect_worktree_clean": true,
+  "companion_revisions": {
+    "cylinder_seal": "253388b04fb87ad502367e85d11829a2fe999ce2",
+    "OpenSourceRail": "948411c8b00ee8b9bdc42314d97269c1bd654386",
+    "OpenSourceDataCentre": "7835da2b171a37248a9f2705291d354388953475"
+  },
+  "geography_source_revision": "1cdae0af9195221b8d133f994990fcc6c3a178bc",
+  "toolchain": {
+    "platform": "Linux x86_64",
+    "git": "git version 2.56.1",
+    "python": "3.13.18",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "jsonschema": "4.26.0",
+    "zlib": "1.3.1"
+  },
+  "accepted_reference_sha256": "356e5463a573b981de2935804879fc4eaacd4c5b54f23ace239f9264449c159d",
+  "accepted_bundle_sha256": "764646d31ab9d23268333e12f1a42442003fcce1f78ef32df1d778f06afa209c",
+  "inputs": {
+    "data/baghdad/municipal-services-2025.json": "6868f1d07340e4791abe736bb7688a58ea6210334647b4cafd3e23085dbd568c",
+    "data/baghdad/public-case-leads.json": "a0ca397a08e078af582b4d7350b577d897f26a9bf3f488f8ecdbd6a9198a7018"
+  },
+  "outputs": {
+    "bundle.json": "764646d31ab9d23268333e12f1a42442003fcce1f78ef32df1d778f06afa209c",
+    "deployment/deployment-evidence.json": "ef9d8c91c49630e3d61c1576e8431b269088508de348cd93632b7736af58b1b8",
+    "deployment/public-dossier.zip": "29e3adf394b47af8a4eb9667f40ee611dbdcdfedb09fc840ff42ee288235c79f"
+  },
+  "checks": {
+    "companion_revisions": "passed",
+    "public_contracts": "passed",
+    "dossier_and_restore_integrity": "passed",
+    "accepted_baseline": "passed"
+  }
+}
