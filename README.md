@@ -17,3 +17,5 @@ The validator and schema originated in [OpenSourceDataCentre](https://github.com
 ## National transition study
 
 [The national balance checks](execution_receipts/transition.py) supply the separate `iraq.transition/1` profile and monthly balance contract. The study imports a digest-pinned copy for offline use. It checks source metadata, profile compatibility, numeric values, budget, supply, stock and flow residuals. Inputs are in USD millions, GWh, million cubic metres, tonnes and people. A passing row can contain shortages, unpaid bills or an unviable project. Existing public receipt formats and their validator are unchanged.
+
+The national transition checks include an operator cash reconciliation and a paired network-loss test. `check_operator` requires opening reserves for withdrawals and opening renewal funds for replacement purchases. `check_shortage` checks a deliberately severe diagnostic on an active portfolio. Cylinder Seal runs both on simulated outcomes. The numeric tolerances verify internal consistency and response direction. They cannot validate empirical magnitudes.

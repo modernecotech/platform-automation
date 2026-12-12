@@ -23,3 +23,25 @@ class TransitionContract(unittest.TestCase):
         for key in ("water_short_mm3", "unserved_gwh", "legacy_m", "cash_residual", "debt_m"):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 check(row | {key: row[key] - 1})
+
+    def test_unfunded_service_is_not_a_balanced_operator(self):
+        from execution_receipts.transition import check_operator
+        row = dict(activity=.4, resource_limit=.6, fee=3, contract=2, draw=1,
+                   cash_cost=5, tax=0, renewal_deposit=1, reserve=0, worker=0,
+                   citizen=0, retained_profit=0, opening_fund=2, renewal_paid=2,
+                   closing_fund=1, opening_reserve=2, closing_reserve=1)
+        check_operator(row)
+        for field in ("contract","opening_fund","resource_limit","opening_reserve"):
+            with self.assertRaises(ValueError):
+                check_operator(row | {field:0})
+        with self.assertRaisesRegex(ValueError,"distribution"):
+            check_operator(row | {"cash_cost":4, "worker":1})
+
+    def test_prevent_inert_shortage(self):
+        from execution_receipts.transition import check_shortage
+        keys = ("reliability", "ai_users", "employment", "nonfarm_sales", "access")
+        normal, outage = dict.fromkeys(keys,1), dict.fromkeys(keys,0)
+        check_shortage(normal,outage)
+        for k in keys:
+            with self.assertRaisesRegex(ValueError,k):
+                check_shortage(normal,outage | {k:1})
