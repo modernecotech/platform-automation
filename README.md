@@ -52,6 +52,18 @@ python3 -B -m synergy.case /tmp/iraq-pair --first Storage --second "Trade and re
 
 Compare `annual.csv` with `without_hub_effect.csv`. Inspect `applications.csv` and `firms.csv` for demand on port capacity, then `monthly.csv` and `transactions.csv` for the power and cash consequences. The workspace check samples one pair. [Cylinder Seal’s paired study](https://github.com/modernecotech/cylinder_seal/tree/main/national/synergy) covers the larger comparison.
 
+## Check household spending and savings
+
+The [household experiment](https://github.com/modernecotech/cylinder_seal/tree/main/national/household) asks which groups can pay their bills when each keeps its own savings. From `cylinder_seal/national`, export a trusted case to a fresh directory. Then run the independent check from `platform-automation`.
+
+```bash
+python3 -B -m household.case /tmp/iraq-wallet
+cd ../../platform-automation
+python3 -B -m execution_receipts.households /tmp/iraq-wallet
+```
+
+The default case follows three income groups in each of 18 areas over 300 months. The [checker](execution_receipts/households.py) compares `wallets.csv` with `monthly.csv` and `transactions.csv`. It tracks the assumed $3.2bn opening savings, verifies purchases and unmet spending, and requires transfers to balance within each area. With the default `case.json`, it also checks that a redirected payment fits both the donor’s surplus and the recipient’s remaining need. A balanced account can still leave households short of cash.
+
 ## Find a subsystem README
 
 From `platform-automation`, generate a searchable Markdown index of tracked READMEs in the five checkouts.
