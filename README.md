@@ -4,6 +4,8 @@ This repository checks the evidence that travels between five projects. It valid
 
 **Start with the policy question.** [Compare two portfolios under one budget](https://github.com/modernecotech/cylinder_seal/tree/main/national/synergy) or [trace a maintenance payment](https://github.com/modernecotech/cylinder_seal/tree/main/national/upkeep). A run can balance while a clinic lacks power, suppliers wait for payment or households cannot cover their target spending. Passing a check establishes consistency under the stated assumptions.
 
+[Society experiments](https://github.com/modernecotech/cylinder_seal/tree/main/national/society) use the [paired batch checks](execution_receipts/ensemble.py). Every design must face every named future once. Explicit failures remain identifiable. The frontier retains ties on all selected outcomes. Cylinder Seal chooses the objectives and their direction.
+
 ## Where to change a result
 
 | Question | Source of the assumption or calculation | What crosses the boundary |
