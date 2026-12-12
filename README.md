@@ -13,3 +13,7 @@ The command exits unsuccessfully on the first invalid or unsupported receipt. It
 The programme maintainer owns compatibility for the two public formats. Before updating a consumer pin, run the fixture suite and its normal producer workflow. Retain the previous pin for rollback. Add a new major contract for an incompatible change.
 
 The validator and schema originated in [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre/commit/49b373e611c3963145a404590c166ac2710adf76). The Python code is licensed under Apache-2.0. The schema, public examples and documentation are licensed under CC BY 4.0. [Original licence terms](https://github.com/modernecotech/OpenSourceDataCentre/blob/49b373e611c3963145a404590c166ac2710adf76/LICENSE.md)
+
+## National transition study
+
+[The national balance checks](execution_receipts/transition.py) supply the separate `iraq.transition/1` profile and monthly balance contract. The study imports a digest-pinned copy for offline use. It checks source metadata, profile compatibility, numeric values, budget, supply, stock and flow residuals. Inputs are in USD millions, GWh, million cubic metres, tonnes and people. A passing row can contain shortages, unpaid bills or an unviable project. Existing public receipt formats and their validator are unchanged.
