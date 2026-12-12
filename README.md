@@ -64,6 +64,18 @@ python3 -B -m execution_receipts.households /tmp/iraq-wallet
 
 The default case follows three income groups in each of 18 areas over 300 months. The [checker](execution_receipts/households.py) compares `wallets.csv` with `monthly.csv` and `transactions.csv`. It tracks the assumed $3.2bn opening savings, verifies purchases and unmet spending, and requires transfers to balance within each area. With the default `case.json`, it also checks that a redirected payment fits both the donor’s surplus and the recipient’s remaining need. A balanced account can still leave households short of cash.
 
+## Check service funding as the population grows
+
+The [public services study](https://github.com/modernecotech/cylinder_seal/tree/main/national/services) tests whether cancelling work before tender can preserve spending per resident. Export a trusted case from `cylinder_seal/national`.
+
+```bash
+python3 -B -m services.case /tmp/iraq-services
+cd ../../platform-automation
+python3 -B -m execution_receipts.services /tmp/iraq-services
+```
+
+The [checker](execution_receipts/services.py) runs the household checks, then compares each month’s service target, orders and payments. It separates cancelled work from overdue bills, reconciles debt and contingency draws, and checks that Baghdad payments and the programme allowance stay protected. Spending per resident alone cannot establish service quality.
+
 ## Find a subsystem README
 
 From `platform-automation`, generate a searchable Markdown index of tracked READMEs in the five checkouts.
