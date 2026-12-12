@@ -1,21 +1,69 @@
-# Shared execution receipts
+# Shared execution receipts and national study checks
 
-EcoCollect records how it reproduced a public dossier. OpenSourceDataCentre records how it restored the public API. Both use this versioned validator for commit identifiers, digests, runtime information and check results. Each project retains its own evidence fields and acceptance decisions.
+This repository checks the evidence that travels between five projects. It validates EcoCollect replay receipts, OpenSourceDataCentre recovery receipts and the accounts behind [Iraq’s national development study](https://github.com/modernecotech/cylinder_seal/tree/main/national). The receipt formats and the national model have separate contracts.
 
-Install this repository at the commit pinned by your release, then run:
+**Start with the policy question.** [Compare two portfolios under one budget](https://github.com/modernecotech/cylinder_seal/tree/main/national/synergy) or [trace a maintenance payment](https://github.com/modernecotech/cylinder_seal/tree/main/national/upkeep). A run can balance while a clinic lacks power, suppliers wait for payment or households cannot cover their target spending. Passing a check establishes consistency under the stated assumptions.
+
+## Where to change a result
+
+| Question | Source of the assumption or calculation | What crosses the boundary |
+|---|---|---|
+| Which activities can share a budget and workforce? | [Cylinder Seal](https://github.com/modernecotech/cylinder_seal/tree/main/national) | Annual order decisions, monthly national accounts, regional effects and household outcomes |
+| How much electricity, water and material can firms use? | [EcoCollect](https://github.com/modernecotech/EcoCollect/tree/main/national) | Physical calculations and the integrated Baghdad account through 2046, with a separate 2047–51 extension |
+| Which railway is counted? | [OpenSourceRail](https://github.com/modernecotech/OpenSourceRail/tree/main/cities/Baghdad) | Identity, construction cost and operating quantities for the full proposed metropolitan network. EcoCollect already includes its cash flows. |
+| Can an AI service operate with available power and renewal funding? | [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre/tree/main/data/ai-ready) | Subscription electricity, costs and equipment funding. The Baghdad records host stays in the city account. |
+| Can another reader reproduce the exchange? | [Shared checks](execution_receipts/transition.py) and [workspace check](execution_receipts/workspace.py) | Profile compatibility, provenance, monthly balances, operator cash, shortages and reconciliation of exported accounts |
+
+## Check a single checkout
+
+Use Python 3.11 or later in an active virtual environment. Run these commands from `platform-automation`. The tests use local fixtures, including temporary Git repositories for the README index.
 
 ```bash
-python -m execution_receipts execution-receipt.json service-recovery.json
+python3 -m pip install .
+python3 -B -m unittest discover -s tests -v
+python3 -B -m execution_receipts tests/replay.json tests/recovery.json
 ```
 
-The command exits unsuccessfully on the first invalid or unsupported receipt. It checks structure. The service release packager separately checks actual artifact digests, matching revisions, acceptance and recovery results. [v1 schema](execution_receipts/execution-receipt-v1.schema.json)
+For a release, install the version pinned by the producer and replace the two example paths with the real receipt paths. The [v1 schema](execution_receipts/execution-receipt-v1.schema.json) covers commit identifiers, digests, runtime information and check results. Validation stops at the first unsupported or invalid receipt. The service release packager separately verifies artifact contents, revision agreement, acceptance and recovery results.
 
-The programme maintainer owns compatibility for the two public formats. Before updating a consumer pin, run the fixture suite and its normal producer workflow. Retain the previous pin for rollback. Add a new major contract for an incompatible change.
+## Check the five repositories together
+
+Place trusted Git checkouts named `cylinder_seal`, `EcoCollect`, `OpenSourceDataCentre`, `OpenSourceRail` and `platform-automation` in one directory. Use Python 3.13 for the national study. From `platform-automation`, run either check after installation.
+
+```bash
+python3 -B -m execution_receipts.workspace .. --pins-only
+python3 -B -m execution_receipts.workspace ..
+```
+
+The first command works with the frozen study before paired cases were introduced. It invokes [Cylinder Seal’s snapshot verifier](https://github.com/modernecotech/cylinder_seal/blob/main/national/sync_inputs.py), including the Rail exporter. The [manifest](https://github.com/modernecotech/cylinder_seal/blob/main/national/inputs/snapshots.json) identifies the required Git revisions and SHA-256 digests. Those commits must be available locally. Later documentation changes are fine if the referenced source files still match. Neither command refreshes snapshots.
+
+The second command includes the first check. It follows inline links from the five front READMEs to the local national study, then runs a fresh **Storage + Trade and reuse** case in a temporary directory. It checks the full 2027–51 record.
+
+- **Budget and freight.** Each portfolio receives half the proposed order weights. The two together have one $130m annual programme cap inside the same $1bn allowance. Bids and replacement parts share port space. Customs activity and freight handled can increase the following year’s capacity. Removing the freight effect must leave the first year unchanged and affect at least one later year of this restricted port trial.
+- **City payments.** Each month, `rail capital` plus `Baghdad service` must equal one twelfth of the integrated city cash in USD, converted to millions. Checking total central payments also catches an extra charge under a different name.
+- **Electricity.** Annual railway GWh and hosting kWh are converted separately to monthly GWh. Business AI energy must reconcile to active subscriptions times IT kWh per user times power usage effectiveness, within the facility limit. Crew electricity must match the monthly meter.
+- **Cash and resources.** The [national contract](execution_receipts/transition.py) checks monthly money, energy, water, materials, workers and population flows in USD millions, GWh, million cubic metres, tonnes and people. Each operator’s closing reserve and renewal fund carry into the next year. Draws and replacements are limited to opening balances. Visits and deposit support fit inside paid contracts. The separate power-loss diagnostic in Cylinder Seal checks that an extreme outage changes production, AI use and employment.
+
+**Worked example.** Cell 530 assumes restricted port capacity and a later water shock. In 2027 the joint case uses the 4,500 tonnes available. Approximately 57,935 tonnes of freight handled that year add about 695 tonnes to the **2028** allowance at an assumed 1.2% conversion. Customs activity adds another 60 tonnes. Unused capacity can remain. To keep the files for inspection, run the exporter from `cylinder_seal/national` with a fresh output path.
+
+```bash
+python3 -B -m synergy.case /tmp/iraq-pair --first Storage --second "Trade and reuse" --percent 50 --cell 530 --limit 130
+```
+
+Compare `annual.csv` with `without_hub_effect.csv`. Inspect `applications.csv` and `firms.csv` for demand on port capacity, then `monthly.csv` and `transactions.csv` for the power and cash consequences. The workspace check samples one pair. [Cylinder Seal’s paired study](https://github.com/modernecotech/cylinder_seal/tree/main/national/synergy) covers the larger comparison.
+
+## Find a subsystem README
+
+From `platform-automation`, generate a searchable Markdown index of tracked READMEs in the five checkouts.
+
+```bash
+python3 -B -m execution_receipts.readmes .. > ../Iraq-README-Index.md
+```
+
+The [index builder](execution_receipts/readmes.py) uses `git ls-files` and reads local titles, grouped by repository, domain and city catalogue region. It works offline. Links point to GitHub `main`, so local edits appear at those links only after publication.
+
+## Release responsibilities and licences
+
+The programme maintainer owns compatibility for the two public receipt formats. Before updating a consumer pin, run the fixtures and its normal producer workflow. Retain the previous pin for rollback. Use a new major contract for incompatible changes. For `iraq.transition/1`, revise an assumption at its source, review the updated snapshots in Cylinder Seal and run the national tests and comparisons before publication.
 
 The validator and schema originated in [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre/commit/49b373e611c3963145a404590c166ac2710adf76). The Python code is licensed under Apache-2.0. The schema, public examples and documentation are licensed under CC BY 4.0. [Original licence terms](https://github.com/modernecotech/OpenSourceDataCentre/blob/49b373e611c3963145a404590c166ac2710adf76/LICENSE.md)
-
-## National transition study
-
-[The national balance checks](execution_receipts/transition.py) supply the separate `iraq.transition/1` profile and monthly balance contract. The study imports a digest-pinned copy for offline use. It checks source metadata, profile compatibility, numeric values, budget, supply, stock and flow residuals. Inputs are in USD millions, GWh, million cubic metres, tonnes and people. A passing row can contain shortages, unpaid bills or an unviable project. Existing public receipt formats and their validator are unchanged.
-
-The national transition checks include an operator cash reconciliation and a paired network-loss test. `check_operator` requires opening reserves for withdrawals and opening renewal funds for replacement purchases. `check_shortage` checks a deliberately severe diagnostic on an active portfolio. Cylinder Seal runs both on simulated outcomes. The numeric tolerances verify internal consistency and response direction. They cannot validate empirical magnitudes.
