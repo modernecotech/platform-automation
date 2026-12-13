@@ -4,6 +4,8 @@
 
 [Allocation and matched production checks](execution_receipts/settlement.py) verify that cash is allocated once and that changes in ownership face the same dated production. Cylinder Seal specifies how income and service entitlements are shared.
 
+For [income protection during automation](https://github.com/modernecotech/cylinder_seal/tree/main/national/transition), use `rollforward` separately for outstanding public advances and cash reserves. Each period must open with the previous closing balance. Additions less reductions explain the change. Use consecutive years or a continuous month number across year boundaries. A balance still outstanding in 2051 remains visible even when every entry reconciles.
+
 This repository checks the evidence that travels between five projects. It validates EcoCollect replay receipts, OpenSourceDataCentre recovery receipts and the accounts behind [Iraq’s national development study](https://github.com/modernecotech/cylinder_seal/tree/main/national). The receipt formats and the national model have separate contracts.
 
 **Earlier studies.** [Compare two portfolios under one budget](https://github.com/modernecotech/cylinder_seal/tree/main/national/synergy) or [trace a maintenance payment](https://github.com/modernecotech/cylinder_seal/tree/main/national/upkeep). A run can balance while a clinic lacks power, suppliers wait for payment or households cannot cover their target spending. Passing a check establishes consistency under the stated assumptions.
