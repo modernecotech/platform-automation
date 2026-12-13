@@ -1,8 +1,12 @@
 # Shared execution receipts and national study checks
 
+[Understand Iraq today → choose a future → change a development plan → see who benefits and what it consumes → inspect the evidence.](https://github.com/modernecotech/cylinder_seal/tree/main/national/transition)
+
+[Allocation and matched production checks](execution_receipts/settlement.py) verify that cash is allocated once and that changes in ownership face the same dated production. Cylinder Seal specifies how income and service entitlements are shared.
+
 This repository checks the evidence that travels between five projects. It validates EcoCollect replay receipts, OpenSourceDataCentre recovery receipts and the accounts behind [Iraq’s national development study](https://github.com/modernecotech/cylinder_seal/tree/main/national). The receipt formats and the national model have separate contracts.
 
-**Start with the policy question.** [Compare two portfolios under one budget](https://github.com/modernecotech/cylinder_seal/tree/main/national/synergy) or [trace a maintenance payment](https://github.com/modernecotech/cylinder_seal/tree/main/national/upkeep). A run can balance while a clinic lacks power, suppliers wait for payment or households cannot cover their target spending. Passing a check establishes consistency under the stated assumptions.
+**Earlier studies.** [Compare two portfolios under one budget](https://github.com/modernecotech/cylinder_seal/tree/main/national/synergy) or [trace a maintenance payment](https://github.com/modernecotech/cylinder_seal/tree/main/national/upkeep). A run can balance while a clinic lacks power, suppliers wait for payment or households cannot cover their target spending. Passing a check establishes consistency under the stated assumptions.
 
 [Society experiments](https://github.com/modernecotech/cylinder_seal/tree/main/national/society) use the [paired batch checks](execution_receipts/ensemble.py). Every design must face every named future once. Explicit failures remain identifiable. The frontier retains ties on all selected outcomes. Cylinder Seal chooses the objectives and their direction.
 
